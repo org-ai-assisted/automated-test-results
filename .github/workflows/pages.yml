@@ -1,0 +1,27 @@
+# AI-Assisted.
+# Gates and publishes this repo at https://org-ai-assisted.github.io/automated-test-results/.
+# Keep pinned actions out of this file: they live in the shared workflow, so Dependabot never
+# commits here and test-results-deploy stays the only writer.
+name: pages-deploy
+
+"on":
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: org-ai-assisted/dist-ai/.github/workflows/reusable-project-pages.yml@master
+    with:
+      parent-site: org-ai-assisted.github.io
