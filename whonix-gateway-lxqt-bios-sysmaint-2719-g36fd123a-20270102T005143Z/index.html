@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ai-disclosure" content="ai-assisted">
+<meta name="robots" content="noindex">
+<title>Run whonix-gateway-lxqt-bios-sysmaint-2719-g36fd123a-20270102T005143Z</title>
+<meta name="description" content="Test run whonix-gateway-lxqt-bios-sysmaint-2719-g36fd123a-20270102T005143Z">
+<link rel="stylesheet" href="/style.css">
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="org-ai-assisted home"><img class="brandmark" src="/logo-wide.webp" width="729" height="77" alt="org-ai-assisted"></a>
+    <input type="checkbox" class="navtoggle" id="navtoggle" aria-label="Toggle navigation menu">
+    <label class="menubtn" for="navtoggle">Menu</label>
+    <nav aria-label="Primary">
+      <a href="/automated-test-results/">Test results</a>
+      <a href="/css-vs-popover/">CSS vs Popover API</a>
+      <a href="https://github.com/org-ai-assisted">GitHub</a>
+      <a href="https://output-lies.github.io">output lies</a>
+      <a href="https://secure-terminal.github.io">secure-terminal</a>
+    </nav>
+    <label class="navscrim" for="navtoggle"></label>
+  </div>
+</header>
+<main>
+<section class="hero"><div class="wrap"><p class="kicker">whonix-gateway-lxqt-bios-sysmaint</p><h1 class="runid">whonix-gateway-lxqt-bios-sysmaint-2719-g36fd123a-20270102T005143Z</h1><p class="line">whonix-gateway-lxqt-bios-sysmaint 2719-g36fd123a &middot; builder dm-smbios-reader-boot-run &middot; provenance built &middot; target virtualbox &middot; <span class="chip st-fail">fail</span> &middot; 9m ago</p><p class="line">sha256 <code class="runid">5a86c9afbec6adc8bafabd34061e14973cbd4fad041c71f9aacdcb2a9d3a2a87</code></p><p class="sub"><a href="../">back to all results</a></p></div></section><section class="cat"><div class="wrap"><h2 class="catname">Run detail</h2><div class="issue"><h3>Firmware lane <span class="chip st-pass">pass</span></h3><p>declared <code>bios</code> &middot; detected <code>bios</code> &middot; verified against the declared lane</p><pre class="steplog" tabindex="0">/sys/firmware/efi absent in the guest</pre></div><div class="fg"><div class="issue"><h3>bios-sysmaint <span class="chip st-fail">fail</span></h3><p>exit 5</p><pre class="steplog" tabindex="0">== checks ==
+dm-smbios-reader-image-test: check 2 (sysmaint session boots) PASS (rc=0)
+dm-smbios-reader-image-test: OK   (rc=0) if [ -d /sys/firmware/efi ]; then echo WRONG-FIRMWARE:expected-bios-but-efi-present; exit 1; fi
+dm-smbios-reader-image-test: check 5 (CLI login works) PASS (rc=0)
+dm-smbios-reader-image-test: check 8 (systemcheck --leak-tests passes) FAIL (rc=1, want 0)
+dm-smbios-reader-image-test: OK   (rc=0) rc=0; for a in dmlogin1 dmlogin2; do useradd --create-home --shell /bin/bash &quot;$a&quot; || rc=1; done; for a in dmlogin1 dmlogin2 dmlogin1; do u=&quot;$(id -u &quot;$a&quot;)&quot;; systemctl stop &quot;user@$u.service&quot; &quot;user-runtime-dir@$u.service&quot;;
+dm-smbios-reader-image-test: diag (rc=0) echo FAILED-UNITS-BEGIN; systemctl --no-pager --plain --no-legend --failed || true; echo FAILED-UNITS-END; systemctl list-units --state=failed --plain --no-legend --no-pager | while read -r unit _; do [ -n &quot;$unit&quot; ] ||
+dm-smbios-reader-image-test: ram-wipe is not installed; shutdown not checked
+dm-smbios-reader-image-test: release-critical check summary (sysmaint session, bios):
+dm-smbios-reader-image-test:   check 2 (sysmaint session boots): PASS
+dm-smbios-reader-image-test:   check 5 (CLI login works): PASS
+dm-smbios-reader-image-test:   check 8 (systemcheck --leak-tests passes): FAIL
+dm-smbios-reader-image-test:   checks 0 (install), 3 (upgrade-nonroot), 4 (networking), 6 (GUI login), 7 (LUKS) are covered by dm-calamares-install (VBox path), not this headless no-network serial leg
+dm-smbios-reader-image-test: exiting (verdict rc=5)
+
+== guest output of command 1, exit status 0 ==
+(no output)
+
+== guest output of command 2, exit status 0 ==
+(no output)
+
+== guest output of command 3, exit status 0 ==
+(no output)
+
+== guest output of command 4, exit status 1 ==
+[INFO] [systemcheck] Whonix-Gateway | Sat Jan  2 00:42:51 UTC 2027
+[INFO] [systemcheck] System ready check (system) Result: OK.
+[INFO] [systemcheck] System ready check (user) Result: OK.
+[INFO] [systemcheck] AppArmor Check Result: OK.
+[INFO] [systemcheck] Environment Variables Test Result: OK.
+[INFO] [systemcheck] Temporary Directory Test Result: OK.
+[INFO] [systemcheck] User Temp Directory Isolation Test Result: OK.
+[INFO] [systemcheck] Account &#x27;sysmaint&#x27; present in group &#x27;privleap&#x27;: No (no action needed)
+INFO: Skipping check_privilege_escalation_tools because it was passed to --skip.
+[INFO] [systemcheck] Systemcheck Self-sandbox Check Result: OK. A seccomp filter is active for this process.
+[INFO] [systemcheck] Whonix build version[1]: adrelanos_f65a6f9f513e60777ed356d7de9032de652e6b91-2719-g36fd123a0cee7b436c8b47ed8c9c22a5546d6f72
+
+Links:
+[1] https://www.whonix.org/wiki/Systemcheck#Build_Version
+[INFO] [systemcheck] dist-general-cli: 37.9-1
+[INFO] [systemcheck] derivative_major_release_version /etc/whonix_version: 18
+[INFO] [systemcheck] Whonix Support Status of this Major Version: OK.
+[INFO] [systemcheck] Check manual page (man) Result: OK.
+[INFO] [systemcheck] Spectre Meltdown Test: skipping since spectre_meltdown_check=false, OK.
+[INFO] [systemcheck] Package Manager Consistency Check Result: Output of command dpkg --audit was empty, OK.
+[INFO] [systemcheck] systemd &#x27;system&#x27; units check result: OK.
+[INFO] [systemcheck] systemd &#x27;user&#x27; units check result: OK.
+[INFO] [systemcheck] systemd critical journal messages check result (current boot): OK.
+[INFO] [systemcheck] systemd critical journal messages check result (previous boot): OK.
+[WARNING] [systemcheck] systemd journal check result (current boot):
+########################################
+Jan 02 00:41:58 localhost kernel:  ? do_user_addr_fault+0x367/0x650
+Jan 02 00:41:58 localhost kernel: WARNING: CPU: 1 PID: 433 at kernel/rcu/tree_plugin.h:826 rcu_sched_clock_irq+0x7cb/0xb60
+########################################
+If you know what you are doing, feel free to disable this check.
+Create a file /etc/systemcheck.d/50_user.conf and add:
+
+systemcheck_skip_functions+=&quot; check_journal &quot;
+[INFO] [systemcheck] systemd journal check result (previous boot): OK.
+[INFO] [systemcheck] Network Interfaces Check Result: OK.
+[INFO] [systemcheck] Qubes Settings Test Result: Skipped, because Qubes not detected.
+[INFO] [systemcheck] Whonix firewall systemd unit check result: OK.
+[INFO] [systemcheck] Check Package Manager Running Result: None running, OK.
+[INFO] [systemcheck] Tor Check Result: &quot;DisableNetwork 1&quot; not active, OK.
+[INFO] [systemcheck] Tor Config Check Result: OK.
+[INFO] [systemcheck] Tor Running Check Result: /usr/libexec/systemcheck/check_tor_running: Pid running.
+[INFO] [systemcheck] Control Port Filter Proxy Test Result: OK.
+/usr/sbin/anondate: ERROR: Cannot read consensus file: &#x27;/var/lib/tor/cached-microdesc-consensus&#x27;
+/usr/sbin/anondate: ERROR: Cannot read consensus file: &#x27;/var/lib/tor/unverified-microdesc-consensus&#x27;
+[INFO] [systemcheck] check_anondate_do Debugging information:
+
+tor_consensus_status       : none
+current_time_in_valid_range:
+
+current_time_torish        : 2027-01-02 00:42:57
+tor_consensus_valid_after  :
+tor_consensus_valid_until  :
+tor_consensus_middle_range :
+
+tor_consensus_user_permission :
+tor_consensus_group_permission:
+INFO: Skipping check_tor_socks_port_reachability because it was passed to --skip.
+INFO: Skipping check_tor_bootstrap because it was passed to --skip.
+INFO: Skipping check_meta_packages because it was passed to --skip.
+[INFO] [systemcheck] Whonix Unwanted Packages Test Result: None found, OK.
+[INFO] [systemcheck] Check Initializer Result: /var/lib/initializer-dist/status-files/first_run_initializer.fail does not exist, OK.
+[INFO] [systemcheck] Check Virtualizer Result: Supported virtualizer VirtualBox detected.
+systemd-detect-virt result: oracle
+[INFO] [systemcheck] PVClock Result: /sys/devices/system/clocksource/clocksource0/current_clocksource exist, is tsc.
+[INFO] [systemcheck] Check Timezone Result: /etc/timezone, Etc/UTC matches Etc/UTC, OK.
+[INFO] [systemcheck] Check Timezone Result: /usr/share/zoneinfo/Etc/UTC matches /etc/localtime, OK.
+[INFO] [systemcheck] IP Forwarding Result: /proc/sys/net/ipv4/ip_forward is 0, OK.
+[INFO] [systemcheck] IP Forwarding Result: /proc/sys/net/ipv6/conf/all/forwarding is 0, OK.
+[INFO] [systemcheck] IP Forwarding Result: /proc/sys/net/ipv4/conf/default/forwarding is 0, OK.
+[INFO] [systemcheck] IP Forwarding Result: /proc/sys/net/ipv4/conf/eth0/forwarding is 0, OK.
+[INFO] [systemcheck] IP Forwarding Result: /proc/sys/net/ipv4/conf/eth1/forwarding is 0, OK.
+[INFO] [systemcheck] IP Forwarding Result: /proc/sys/net/ipv4/conf/lo/forwarding is 0, OK.
+[INFO] [systemcheck] Whonix[1] is produced independently of, with no guarantee from, The Tor Project. Whonix is a research project.
+
+Links:
+[1] https://www.whonix.org
+[INFO] [systemcheck] Check Logs Result: /home/sysmaint/.msgcollector/msgdispatcher-error.log does not exist, OK.
+[INFO] [systemcheck] Check Logs Result: /run/systemcheck/.msgcollector/msgdispatcher-error.log does not exist, OK.
+[INFO] [systemcheck] Check Logs Result: /var/lib/systemcheck/.msgcollector/msgdispatcher-error.log does not exist, OK.
+[INFO] [systemcheck] Check Logs Result: /home/sysmaint/.cache/tb/torbrowser_updater_error.log does not exist, OK.
+[INFO] [systemcheck] Check Hostname Result: &quot;hostname --fqdn&quot; output is &quot;host.localdomain&quot;, OK.
+[INFO] [systemcheck] Check Hostname Result: &quot;hostname&quot; output is &quot;host&quot;, OK.
+[INFO] [systemcheck] Check Hostname Result: &quot;hostname --ip-address&quot; output is &quot;127.0.0.1&quot;, OK.
+[INFO] [systemcheck] Check Hostname Result: &quot;hostname --domain&quot; output is &quot;localdomain&quot;, OK.
+[INFO] [systemcheck] Entropy Available Check Result: OK. /proc/sys/kernel/random/entropy_avail: 256
+[INFO] [systemcheck] Audio Test: Skipped, because not using --test-audio.
+[INFO] [systemcheck] Check non-freedom Result: OK. No non-freedom packages found. For more information, see:
+https://www.whonix.org/wiki/Avoid_nonfreedom_software
+[INFO] [systemcheck] Operating system (OS) (Debian) support status[1]: Supported (until 2028-08-09)
+
+Links:
+[1] https://www.kicksecure.com/wiki/Operating_System_Software_and_Updates#End-of-life_Software
+[INFO] [systemcheck] user-sysmaint-split installed[1]: Yes
+
+Links:
+[1] https://www.kicksecure.com/wiki/sysmaint
+[INFO] [systemcheck] user-sysmaint-split session detection result: SYSMAINT Session.
+[INFO] [systemcheck] Kernel Command-Line Hardening: Present
+[INFO] [systemcheck] /proc/cmdline:
+BOOT_IMAGE=/boot/vmlinuz-6.12.124+deb13-amd64 root=UUID=79f2c977-655a-0b30-77b3-0249d44fea8f ro mitigations=auto,nosmt nosmt=force spectre_v2=on spectre_bhi=on kpti=1 pti=on spec_store_bypass_disable=on ssbd=force-on l1tf=full,force kvm-intel.vmentry_l1d_flush=always mds=full,nosmt tsx=off tsx_async_abort=full,nosmt kvm.nx_huge_pages=force l1d_flush=on mmio_stale_data=full,nosmt retbleed=auto,nosmt kvm.mitigate_smt_rsb=1 gather_data_sampling=force reg_file_data_sampling=on indirect_target_selection=force vmscape=force slab_nomerge slab_debug=FZ init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off kfence.sample_interval=100 vdso32=0 cfi=kcfi ia32_emulation=0 efi_pstore.pstore_disable=1 erst_disable proc_mem.force_override=ptrace amd_iommu=force_isolation intel_iommu=on iommu=force iommu.passthrough=0 iommu.strict=1 efi=disable_early_pci_dma random.trust_cpu=off random.trust_bootloader=off extra_latent_entropy loglevel=0 quiet rd.emergency=halt rd.shell=0 console=ttyS0,115200n8 loglevel=3 systemd.debug_shell=ttyS0 systemd.mask=serial-getty@ttyS0.service boot-role=sysmaint systemd.unit=sysmaint-boot.target
+[INFO] [systemcheck] Mount Options Security Level[1]: OK. Security level 3 (most restrictive).
+
+Links:
+[1] https://www.kicksecure.com/wiki/Noexec
+[INFO] [systemcheck] Mount Options Hardening Test Result[1]: OK.
+
+Links:
+[1] https://www.kicksecure.com/wiki/Dev/remount-secure
+[INFO] [systemcheck] Whonix Login[1] Security Check (Colors[2])
+:
++----------+--------------------------------------+
+| Users    | Password               GUI Autologin |
++----------+--------------------------------------+
+| root     | Locked (Present)       Disabled      |
+| user     | Absent                 Enabled       |
+| sysmaint | Absent                 Enabled       |
++----------+--------------------------------------+
+
+You can adjust these settings using &quot;Manage Passwords&quot; and &quot;Manage GUI Autologin&quot;
+in the System Maintenance Panel.
+See also: Physical Security[3].
+
+Links:
+[1] https://www.kicksecure.com/wiki/Login
+[2] https://www.kicksecure.com/wiki/Systemcheck#Login_Security_Check_-_Meaning_of_Colors
+[3] https://www.kicksecure.com/wiki/Systemcheck#Physical_Security_Check
+[INFO] [systemcheck] su access check[1]: Restricted - only account root can use su.
+
+Links:
+[1] https://www.kicksecure.com/wiki/Dev/Strong_Linux_User_Account_Isolation#su_restrictions
+[INFO] [systemcheck] Secure Boot[1]: Unavailable (firmware: BIOS)
+- Reason: Not booted in EFI (UEFI) mode. Secure Boot is only available in EFI (UEFI) mode.
+
+Links:
+[1] https://www.kicksecure.com/wiki/Secure_Boot
+[INFO] [systemcheck] tirdad - TCP ISN CPU Information Leak Protection[1]: Enabled
+
+Links:
+[1] https://github.com/Kicksecure/tirdad
+[INFO] [systemcheck] Whonix APT Repository: Enabled.
+When the Whonix team releases TRIXIE updates,
+they will be AUTOMATICALLY installed (when you run apt-get dist-upgrade)
+along with updated packages from the Debian team. Please read https://www.whonix.org/wiki/Trust to understand the risk.
+If you want to change this, use:
+
+sudo repository-dist
+INFO: Skipping check_tor_connectivity because it was passed to --skip.
+INFO: Skipping check_stream_isolation because it was passed to --skip.
+INFO: Skipping check_operating_system because it was passed to --skip.
+[WARNING] [systemcheck] Warrant Canary Check[1]: file /var/lib/canary/canary-unixtime.txt does not exist yet.
+See folder /var/lib/canary/.
+* /var/lib/canary/canary-download-output.txt
+* /var/lib/canary/canary.txt
+* /var/lib/canary/canary.txt.asc
+
+Check system clock. Recommended to check warrant canary manually.
+
+If this warning happens only after boot or is transient it can be safely ignored.
+
+Links:
+[1] https://www.whonix.org/wiki/Systemcheck#Warrant_Canary_Check
+[INFO] [systemcheck] Please donate!
+  See: https://www.whonix.org/wiki/Donate
+
+== guest output of command 5, exit status 0 ==
+(no output)
+
+== guest output of command 6, exit status 0 ==
+FAILED-UNITS-BEGIN
+leapctl@1002.service loaded failed failed leapctl - Enable access to privleap f&#8230;
+leapctl@1003.service loaded failed failed leapctl - Enable access to privleap f&#8230;
+FAILED-UNITS-END
+UNIT-DIAG-BEGIN leapctl@1002.service
+&#215; leapctl@1002.service - leapctl - Enable access to privleap for each user
+     Loaded: loaded (/usr/lib/systemd/system/leapctl@.service; disabled; preset: enabled)
+     Active: failed (Result: exit-code) since Sat 2027-01-02 00:43:05 UTC; 46ms ago
+ Invocation: f686db6a0da645fdb114471f26782f95
+    Process: 12987 ExecStart=/usr/bin/leapctl --create 1002 (code=exited, status=3)
+   Main PID: 12987 (code=exited, status=3)
+   Mem peak: 8.4M
+        CPU: 35ms
+
+Jan 02 00:43:05 host systemd[1]: Starting leapctl@1002.service - leapctl - Enable access to privleap for each user...
+Jan 02 00:43:05 host leapctl[12987]: ERROR: Account &#x27;dmlogin1&#x27; is not permitted to have a comm socket!
+Jan 02 00:43:05 host systemd[1]: leapctl@1002.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
+Jan 02 00:43:05 host systemd[1]: leapctl@1002.service: Failed with result &#x27;exit-code&#x27;.
+Jan 02 00:43:05 host systemd[1]: Failed to start leapctl@1002.service - leapctl - Enable access to privleap for each user.
+Jan 02 00:43:04 host systemd[1]: Starting leapctl@1002.service - leapctl - Enable access to privleap for each user...
+Jan 02 00:43:04 host leapctl[11985]: ERROR: Account &#x27;dmlogin1&#x27; is not permitted to have a comm socket!
+Jan 02 00:43:04 host systemd[1]: leapctl@1002.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
+Jan 02 00:43:04 host systemd[1]: leapctl@1002.service: Failed with result &#x27;exit-code&#x27;.
+Jan 02 00:43:04 host systemd[1]: Failed to start leapctl@1002.service - leapctl - Enable access to privleap for each user.
+Jan 02 00:43:05 host systemd[1]: Starting leapctl@1002.service - leapctl - Enable access to privleap for each user...
+Jan 02 00:43:05 host leapctl[12987]: ERROR: Account &#x27;dmlogin1&#x27; is not permitted to have a comm socket!
+Jan 02 00:43:05 host systemd[1]: leapctl@1002.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
+Jan 02 00:43:05 host systemd[1]: leapctl@1002.service: Failed with result &#x27;exit-code&#x27;.
+Jan 02 00:43:05 host systemd[1]: Failed to start leapctl@1002.service - leapctl - Enable access to privleap for each user.
+UNIT-DIAG-END leapctl@1002.service
+UNIT-DIAG-BEGIN leapctl@1003.service
+&#215; leapctl@1003.service - leapctl - Enable access to privleap for each user
+     Loaded: loaded (/usr/lib/systemd/system/leapctl@.service; disabled; preset: enabled)
+     Active: failed (Result: exit-code) since Sat 2027-01-02 00:43:05 UTC; 449ms ago
+ Invocation: 93afb06bab5c4254b40d0d17c86d7719
+    Process: 12390 ExecStart=/usr/bin/leapctl --create 1003 (code=exited, status=3)
+   Main PID: 12390 (code=exited, status=3)
+   Mem peak: 8.6M
+        CPU: 35ms
+
+Jan 02 00:43:05 host systemd[1]: Starting leapctl@1003.service - leapctl - Enable access to privleap for each user...
+Jan 02 00:43:05 host leapctl[12390]: ERROR: Account &#x27;dmlogin2&#x27; is not permitted to have a comm socket!
+Jan 02 00:43:05 host systemd[1]: leapctl@1003.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
+Jan 02 00:43:05 host systemd[1]: leapctl@1003.service: Failed with result &#x27;exit-code&#x27;.
+Jan 02 00:43:05 host systemd[1]: Failed to start leapctl@1003.service - leapctl - Enable access to privleap for each user.
+Jan 02 00:43:05 host systemd[1]: Starting leapctl@1003.service - leapctl - Enable access to privleap for each user...
+Jan 02 00:43:05 host leapctl[12390]: ERROR: Account &#x27;dmlogin2&#x27; is not permitted to have a comm socket!
+Jan 02 00:43:05 host systemd[1]: leapctl@1003.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
+Jan 02 00:43:05 host systemd[1]: leapctl@1003.service: Failed with result &#x27;exit-code&#x27;.
+Jan 02 00:43:05 host systemd[1]: Failed to start leapctl@1003.service - leapctl - Enable access to privleap for each user.
+UNIT-DIAG-END leapctl@1003.service
+
+== guest output of command 7, exit status 1 ==
+(no output)
+</pre><pre class="steplog" tabindex="0">systemcheck reported the kernel warning below. Known VirtualBox bug in the vboxguest driver: https://github.com/VirtualBox/virtualbox/issues/940
+
+Jan 02 00:41:58 localhost kernel:  ? do_user_addr_fault+0x367/0x650
+Jan 02 00:41:58 localhost kernel: WARNING: CPU: 1 PID: 433 at kernel/rcu/tree_plugin.h:826 rcu_sched_clock_irq+0x7cb/0xb60
+</pre></div></div></div></section>
+</main>
+<footer>
+  <div class="ftop">
+    <div class="fbrand">
+      <span class="ftag"><img class="brandmark" src="/logo-wide.webp" width="729" height="77" alt="org-ai-assisted"></span>
+      <p>Code, not discussion. Go upstream.</p>
+    </div>
+    <nav class="fcols" aria-label="Footer">
+      <div class="fcol">
+        <h3>Navigate</h3>
+        <a href="/">Home</a>
+        <a href="/automated-test-results/">Test results</a>
+        <a href="/css-vs-popover/">CSS vs Popover API</a>
+      </div>
+      <div class="fcol">
+        <h3>Source</h3>
+        <a href="https://github.com/org-ai-assisted">organisation</a>
+        <a href="https://github.com/org-ai-assisted/org-ai-assisted.github.io">this page</a>
+        <a href="https://github.com/org-ai-assisted/.github">org profile</a>
+      </div>
+      <div class="fcol">
+        <h3>Policy &amp; references</h3>
+        <a href="https://www.kicksecure.com/wiki/Policy_On_Artificial_Intelligence">Kicksecure AI policy</a><a class="arch" href="https://web.archive.org/web/20260418141613/https://www.kicksecure.com/wiki/Policy_On_Artificial_Intelligence" title="Archived copy of the Kicksecure AI policy page (Wayback Machine)" aria-label="Archived copy of the Kicksecure AI policy page"></a>
+        <a href="https://www.whonix.org/wiki/Policy_On_Artificial_Intelligence">Whonix AI policy</a><a class="arch" href="https://web.archive.org/web/20260604004341/https://www.whonix.org/wiki/Policy_On_Artificial_Intelligence" title="Archived copy of the Whonix AI policy page (Wayback Machine)" aria-label="Archived copy of the Whonix AI policy page"></a>
+        <a href="https://forums.whonix.org/t/is-whonix-vibecoded-now/23405">Forum discussion</a><a class="arch" href="https://web.archive.org/web/20260715060626/https://forums.whonix.org/t/is-whonix-vibecoded-now/23405" title="Archived copy of the Whonix forums thread (Wayback Machine)" aria-label="Archived copy of the Whonix forums thread"></a>
+        <a href="https://www.kicksecure.com/wiki/Dev/Build_Documentation">Build documentation</a><a class="arch" href="https://web.archive.org/web/20260515195725/https://www.kicksecure.com/wiki/Dev/Build_Documentation" title="Archived copy of the Kicksecure build documentation (Wayback Machine)" aria-label="Archived copy of the Kicksecure build documentation"></a>
+      </div>
+      <div class="fcol">
+        <h3>Family</h3>
+        <a href="https://output-lies.github.io">output lies</a>
+        <a href="https://secure-terminal.github.io">secure-terminal</a>
+        <a class="self" href="https://org-ai-assisted.github.io" aria-current="page">org-ai-assisted</a>
+      </div>
+    </nav>
+  </div>
+  <div class="fshare">
+    <span class="fshare-l">Share:</span>
+    <a class="sh" data-net="x" href="#" rel="nofollow noopener">X</a>
+    <a class="sh" data-net="facebook" href="#" rel="nofollow noopener">Facebook</a>
+    <a class="sh" data-net="telegram" href="#" rel="nofollow noopener">Telegram</a>
+    <a class="sh" data-net="reddit" href="#" rel="nofollow noopener">Reddit</a>
+    <a class="sh" data-net="whatsapp" href="#" rel="nofollow noopener">WhatsApp</a>
+    <a class="sh" data-net="linkedin" href="#" rel="nofollow noopener">LinkedIn</a>
+    <a class="sh" data-net="hn" href="#" rel="nofollow noopener">Hacker News</a>
+    <a class="sh" data-net="mastodon" href="#" rel="nofollow noopener">Mastodon</a>
+    <a class="sh" data-net="email" href="#">Email</a>
+    <button class="sh" data-net="copy" type="button">Copy link</button>
+    <button class="sh" data-net="md" type="button">Copy as Markdown</button>
+    <span class="sh-msg" aria-live="polite"></span>
+  </div>
+  <script src="/share.js"></script>
+  <div class="fbot">
+    <span class="fcopy">&copy; 2026 <a href="https://www.encrypted-support.com">ENCRYPTED SUPPORT LLC</a></span>
+    <span class="fcopy sp"><a href="/#trust">Built with AI assistance</a></span>
+  </div>
+</footer>
+</html>
