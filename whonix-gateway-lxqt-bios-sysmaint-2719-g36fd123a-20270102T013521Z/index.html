@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="ai-disclosure" content="ai-assisted">
 <meta name="robots" content="noindex">
-<title>Run whonix-gateway-lxqt-bios-sysmaint-2719-g36fd123a-20270102T005143Z</title>
-<meta name="description" content="Test run whonix-gateway-lxqt-bios-sysmaint-2719-g36fd123a-20270102T005143Z">
+<title>Run whonix-gateway-lxqt-bios-sysmaint-2719-g36fd123a-20270102T013521Z</title>
+<meta name="description" content="Test run whonix-gateway-lxqt-bios-sysmaint-2719-g36fd123a-20270102T013521Z">
 <link rel="stylesheet" href="/style.css">
 <header class="nav">
   <div class="wrap">
@@ -24,7 +24,18 @@
   </div>
 </header>
 <main>
-<section class="hero"><div class="wrap"><p class="kicker">whonix-gateway-lxqt-bios-sysmaint</p><h1 class="runid">whonix-gateway-lxqt-bios-sysmaint-2719-g36fd123a-20270102T005143Z</h1><p class="line">whonix-gateway-lxqt-bios-sysmaint 2719-g36fd123a &middot; builder dm-smbios-reader-boot-run &middot; provenance built &middot; target virtualbox &middot; <span class="chip st-fail">fail</span> &middot; 48m ago</p><p class="line">sha256 <code class="runid">5a86c9afbec6adc8bafabd34061e14973cbd4fad041c71f9aacdcb2a9d3a2a87</code></p><p class="sub"><a href="../">back to all results</a></p></div></section><section class="cat"><div class="wrap"><h2 class="catname">Run detail</h2><div class="issue"><h3>Firmware lane <span class="chip st-pass">pass</span></h3><p>declared <code>bios</code> &middot; detected <code>bios</code> &middot; verified against the declared lane</p><pre class="steplog" tabindex="0">/sys/firmware/efi absent in the guest</pre></div><div class="fg"><div class="issue"><h3>bios-sysmaint <span class="chip st-fail">fail</span></h3><p>exit 5</p><pre class="steplog" tabindex="0">== checks ==
+<section class="hero"><div class="wrap"><p class="kicker">whonix-gateway-lxqt-bios-sysmaint</p><h1 class="runid">whonix-gateway-lxqt-bios-sysmaint-2719-g36fd123a-20270102T013521Z</h1><p class="line">whonix-gateway-lxqt-bios-sysmaint 2719-g36fd123a &middot; builder dm-smbios-reader-boot-run &middot; provenance built &middot; target virtualbox &middot; <span class="chip st-fail">fail</span> &middot; finished 2027-01-02T00:42:49Z</p><p class="line">sha256 <code class="runid">5a86c9afbec6adc8bafabd34061e14973cbd4fad041c71f9aacdcb2a9d3a2a87</code></p><p class="sub"><a href="../">back to all results</a></p></div></section><section class="cat"><div class="wrap"><h2 class="catname">Run detail</h2><div class="issue"><h3>Firmware lane <span class="chip st-pass">pass</span></h3><p>declared <code>bios</code> &middot; detected <code>bios</code> &middot; verified against the declared lane</p><pre class="steplog" tabindex="0">/sys/firmware/efi absent in the guest</pre></div><div class="fg"><div class="issue"><h3>bios-sysmaint <span class="chip st-fail">fail</span></h3><p>exit 5</p><pre class="steplog" tabindex="0">== how to read this ==
+- One boot of an image built for a test, on VirtualBox without network, driven over the serial console. So there is no screenshot.
+- sha256 is that of the .ova file.
+- Not tested for this image: checks 0, 3, 4, 6 and 7 in the list below.
+- Check 8 is named &#x27;systemcheck --leak-tests&#x27;, but no leak was tested: without network, the Tor connectivity and stream isolation checks are skipped.
+- The leapctl@ units are expected to fail: the test creates the accounts dmlogin1 and dmlogin2 after systemcheck, and they have no permission for privleap.
+- The last command looks for ram-wipe. Exit status 1 means: not installed.
+- The clock of the guest is changed during boot, so times can be out of order.
+- Errors about a missing Tor consensus file or warrant canary are expected without network. They do not fail the check.
+- systemcheck fails in some boots of the same image and passes in others. The only cause seen is a kernel warning from rcu_sched_clock_irq.
+
+== checks ==
 dm-smbios-reader-image-test: check 2 (sysmaint session boots) PASS (rc=0)
 dm-smbios-reader-image-test: OK   (rc=0) if [ -d /sys/firmware/efi ]; then echo WRONG-FIRMWARE:expected-bios-but-efi-present; exit 1; fi
 dm-smbios-reader-image-test: check 5 (CLI login works) PASS (rc=0)
@@ -271,7 +282,7 @@ UNIT-DIAG-END leapctl@1003.service
 
 == guest output of command 7, exit status 1 ==
 (no output)
-</pre><pre class="steplog" tabindex="0">systemcheck reported the kernel warning below. Known VirtualBox bug in the vboxguest driver: https://github.com/VirtualBox/virtualbox/issues/940
+</pre><pre class="steplog" tabindex="0">systemcheck failed because of the kernel warning below. The same warning is reported as a bug of the VirtualBox guest driver, which can also hang a boot. That report is open and not confirmed by VirtualBox: https://github.com/VirtualBox/virtualbox/issues/940
 
 Jan 02 00:41:58 localhost kernel:  ? do_user_addr_fault+0x367/0x650
 Jan 02 00:41:58 localhost kernel: WARNING: CPU: 1 PID: 433 at kernel/rcu/tree_plugin.h:826 rcu_sched_clock_irq+0x7cb/0xb60

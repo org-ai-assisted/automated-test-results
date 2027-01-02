@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="ai-disclosure" content="ai-assisted">
 <meta name="robots" content="noindex">
-<title>Run whonix-workstation-lxqt-bios-user-2719-g36fd123a-20270102T005143Z</title>
-<meta name="description" content="Test run whonix-workstation-lxqt-bios-user-2719-g36fd123a-20270102T005143Z">
+<title>Run whonix-workstation-lxqt-bios-sysmaint-2719-g36fd123a-20270102T013522Z</title>
+<meta name="description" content="Test run whonix-workstation-lxqt-bios-sysmaint-2719-g36fd123a-20270102T013522Z">
 <link rel="stylesheet" href="/style.css">
 <header class="nav">
   <div class="wrap">
@@ -24,16 +24,27 @@
   </div>
 </header>
 <main>
-<section class="hero"><div class="wrap"><p class="kicker">whonix-workstation-lxqt-bios-user</p><h1 class="runid">whonix-workstation-lxqt-bios-user-2719-g36fd123a-20270102T005143Z</h1><p class="line">whonix-workstation-lxqt-bios-user 2719-g36fd123a &middot; builder dm-smbios-reader-boot-run &middot; provenance built &middot; target virtualbox &middot; <span class="chip st-fail">fail</span> &middot; 45m ago</p><p class="line">sha256 <code class="runid">2944b5a3d7812b270d9932d3a9aa371d68ba7431fe671cc9389cca00fba2d916</code></p><p class="sub"><a href="../">back to all results</a></p></div></section><section class="cat"><div class="wrap"><h2 class="catname">Run detail</h2><div class="issue"><h3>Firmware lane <span class="chip st-pass">pass</span></h3><p>declared <code>bios</code> &middot; detected <code>bios</code> &middot; verified against the declared lane</p><pre class="steplog" tabindex="0">/sys/firmware/efi absent in the guest</pre></div><div class="fg"><div class="issue"><h3>bios-user <span class="chip st-fail">fail</span></h3><p>exit 5</p><pre class="steplog" tabindex="0">== checks ==
-dm-smbios-reader-image-test: check 1 (user session boots) PASS (rc=0)
+<section class="hero"><div class="wrap"><p class="kicker">whonix-workstation-lxqt-bios-sysmaint</p><h1 class="runid">whonix-workstation-lxqt-bios-sysmaint-2719-g36fd123a-20270102T013522Z</h1><p class="line">whonix-workstation-lxqt-bios-sysmaint 2719-g36fd123a &middot; builder dm-smbios-reader-boot-run &middot; provenance built &middot; target virtualbox &middot; <span class="chip st-fail">fail</span> &middot; finished 2027-01-02T00:47:34Z</p><p class="line">sha256 <code class="runid">2944b5a3d7812b270d9932d3a9aa371d68ba7431fe671cc9389cca00fba2d916</code></p><p class="sub"><a href="../">back to all results</a></p></div></section><section class="cat"><div class="wrap"><h2 class="catname">Run detail</h2><div class="issue"><h3>Firmware lane <span class="chip st-pass">pass</span></h3><p>declared <code>bios</code> &middot; detected <code>bios</code> &middot; verified against the declared lane</p><pre class="steplog" tabindex="0">/sys/firmware/efi absent in the guest</pre></div><div class="fg"><div class="issue"><h3>bios-sysmaint <span class="chip st-fail">fail</span></h3><p>exit 5</p><pre class="steplog" tabindex="0">== how to read this ==
+- One boot of an image built for a test, on VirtualBox without network, driven over the serial console. So there is no screenshot.
+- sha256 is that of the .ova file.
+- Not tested for this image: checks 0, 3, 4, 6 and 7 in the list below.
+- Check 8 is named &#x27;systemcheck --leak-tests&#x27;, but no leak was tested: without network, the Tor connectivity and stream isolation checks are skipped.
+- The leapctl@ units are expected to fail: the test creates the accounts dmlogin1 and dmlogin2 after systemcheck, and they have no permission for privleap.
+- The last command looks for ram-wipe. Exit status 1 means: not installed.
+- The clock of the guest is changed during boot, so times can be out of order.
+- Errors about a missing Tor consensus file or warrant canary are expected without network. They do not fail the check.
+- systemcheck fails in some boots of the same image and passes in others. The only cause seen is a kernel warning from rcu_sched_clock_irq.
+
+== checks ==
+dm-smbios-reader-image-test: check 2 (sysmaint session boots) PASS (rc=0)
 dm-smbios-reader-image-test: OK   (rc=0) if [ -d /sys/firmware/efi ]; then echo WRONG-FIRMWARE:expected-bios-but-efi-present; exit 1; fi
 dm-smbios-reader-image-test: check 5 (CLI login works) PASS (rc=0)
 dm-smbios-reader-image-test: check 8 (systemcheck --leak-tests passes) FAIL (rc=1, want 0)
 dm-smbios-reader-image-test: OK   (rc=0) rc=0; for a in dmlogin1 dmlogin2; do useradd --create-home --shell /bin/bash &quot;$a&quot; || rc=1; done; for a in dmlogin1 dmlogin2 dmlogin1; do u=&quot;$(id -u &quot;$a&quot;)&quot;; systemctl stop &quot;user@$u.service&quot; &quot;user-runtime-dir@$u.service&quot;;
 dm-smbios-reader-image-test: diag (rc=0) echo FAILED-UNITS-BEGIN; systemctl --no-pager --plain --no-legend --failed || true; echo FAILED-UNITS-END; systemctl list-units --state=failed --plain --no-legend --no-pager | while read -r unit _; do [ -n &quot;$unit&quot; ] ||
 dm-smbios-reader-image-test: ram-wipe is not installed; shutdown not checked
-dm-smbios-reader-image-test: release-critical check summary (user session, bios):
-dm-smbios-reader-image-test:   check 1 (user session boots): PASS
+dm-smbios-reader-image-test: release-critical check summary (sysmaint session, bios):
+dm-smbios-reader-image-test:   check 2 (sysmaint session boots): PASS
 dm-smbios-reader-image-test:   check 5 (CLI login works): PASS
 dm-smbios-reader-image-test:   check 8 (systemcheck --leak-tests passes): FAIL
 dm-smbios-reader-image-test:   checks 0 (install), 3 (upgrade-nonroot), 4 (networking), 6 (GUI login), 7 (LUKS) are covered by dm-calamares-install (VBox path), not this headless no-network serial leg
@@ -49,14 +60,14 @@ dm-smbios-reader-image-test: exiting (verdict rc=5)
 (no output)
 
 == guest output of command 4, exit status 1 ==
-[INFO] [systemcheck] Whonix-Workstation | Sat Jan  2 00:46:40 UTC 2027
+[INFO] [systemcheck] Whonix-Workstation | Sat Jan  2 00:46:54 UTC 2027
 [INFO] [systemcheck] System ready check (system) Result: OK.
 [INFO] [systemcheck] System ready check (user) Result: OK.
 [INFO] [systemcheck] AppArmor Check Result: OK.
 [INFO] [systemcheck] Environment Variables Test Result: OK.
 [INFO] [systemcheck] Temporary Directory Test Result: OK.
 [INFO] [systemcheck] User Temp Directory Isolation Test Result: OK.
-[INFO] [systemcheck] Account &#x27;user&#x27; present in group &#x27;privleap&#x27;: No (no action needed)
+[INFO] [systemcheck] Account &#x27;sysmaint&#x27; present in group &#x27;privleap&#x27;: No (no action needed)
 INFO: Skipping check_privilege_escalation_tools because it was passed to --skip.
 [INFO] [systemcheck] Systemcheck Self-sandbox Check Result: OK. A seccomp filter is active for this process.
 [INFO] [systemcheck] Whonix build version[1]: adrelanos_f65a6f9f513e60777ed356d7de9032de652e6b91-2719-g36fd123a0cee7b436c8b47ed8c9c22a5546d6f72
@@ -75,7 +86,7 @@ Links:
 [INFO] [systemcheck] systemd critical journal messages check result (previous boot): OK.
 [WARNING] [systemcheck] systemd journal check result (current boot):
 ########################################
-Jan 02 00:45:58 localhost kernel: WARNING: CPU: 0 PID: 437 at kernel/rcu/tree_plugin.h:826 rcu_sched_clock_irq+0x7cb/0xb60
+Jan 02 00:47:04 localhost kernel: WARNING: CPU: 5 PID: 449 at kernel/rcu/tree_plugin.h:826 rcu_sched_clock_irq+0x7cb/0xb60
 ########################################
 If you know what you are doing, feel free to disable this check.
 Create a file /etc/systemcheck.d/50_user.conf and add:
@@ -104,10 +115,10 @@ systemd-detect-virt result: oracle
 
 Links:
 [1] https://www.whonix.org
-[INFO] [systemcheck] Check Logs Result: /home/user/.msgcollector/msgdispatcher-error.log does not exist, OK.
+[INFO] [systemcheck] Check Logs Result: /home/sysmaint/.msgcollector/msgdispatcher-error.log does not exist, OK.
 [INFO] [systemcheck] Check Logs Result: /run/systemcheck/.msgcollector/msgdispatcher-error.log does not exist, OK.
 [INFO] [systemcheck] Check Logs Result: /var/lib/systemcheck/.msgcollector/msgdispatcher-error.log does not exist, OK.
-[INFO] [systemcheck] Check Logs Result: /home/user/.cache/tb/torbrowser_updater_error.log does not exist, OK.
+[INFO] [systemcheck] Check Logs Result: /home/sysmaint/.cache/tb/torbrowser_updater_error.log does not exist, OK.
 [INFO] [systemcheck] Check Hostname Result: &quot;hostname --fqdn&quot; output is &quot;host.localdomain&quot;, OK.
 [INFO] [systemcheck] Check Hostname Result: &quot;hostname&quot; output is &quot;host&quot;, OK.
 [INFO] [systemcheck] Check Hostname Result: &quot;hostname --ip-address&quot; output is &quot;127.0.0.1&quot;, OK.
@@ -124,10 +135,10 @@ Links:
 
 Links:
 [1] https://www.kicksecure.com/wiki/sysmaint
-[INFO] [systemcheck] user-sysmaint-split session detection result: USER Session.
+[INFO] [systemcheck] user-sysmaint-split session detection result: SYSMAINT Session.
 [INFO] [systemcheck] Kernel Command-Line Hardening: Present
 [INFO] [systemcheck] /proc/cmdline:
-BOOT_IMAGE=/boot/vmlinuz-6.12.124+deb13-amd64 root=UUID=79f2c977-655a-0b30-77b3-0249d44fea8f ro mitigations=auto,nosmt nosmt=force spectre_v2=on spectre_bhi=on kpti=1 pti=on spec_store_bypass_disable=on ssbd=force-on l1tf=full,force kvm-intel.vmentry_l1d_flush=always mds=full,nosmt tsx=off tsx_async_abort=full,nosmt kvm.nx_huge_pages=force l1d_flush=on mmio_stale_data=full,nosmt retbleed=auto,nosmt kvm.mitigate_smt_rsb=1 gather_data_sampling=force reg_file_data_sampling=on indirect_target_selection=force vmscape=force slab_nomerge slab_debug=FZ init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off kfence.sample_interval=100 vdso32=0 cfi=kcfi ia32_emulation=0 efi_pstore.pstore_disable=1 erst_disable proc_mem.force_override=ptrace amd_iommu=force_isolation intel_iommu=on iommu=force iommu.passthrough=0 iommu.strict=1 efi=disable_early_pci_dma random.trust_cpu=off random.trust_bootloader=off extra_latent_entropy loglevel=0 quiet rd.emergency=halt rd.shell=0 console=ttyS0,115200n8 loglevel=3 systemd.debug_shell=ttyS0 systemd.mask=serial-getty@ttyS0.service
+BOOT_IMAGE=/boot/vmlinuz-6.12.124+deb13-amd64 root=UUID=79f2c977-655a-0b30-77b3-0249d44fea8f ro mitigations=auto,nosmt nosmt=force spectre_v2=on spectre_bhi=on kpti=1 pti=on spec_store_bypass_disable=on ssbd=force-on l1tf=full,force kvm-intel.vmentry_l1d_flush=always mds=full,nosmt tsx=off tsx_async_abort=full,nosmt kvm.nx_huge_pages=force l1d_flush=on mmio_stale_data=full,nosmt retbleed=auto,nosmt kvm.mitigate_smt_rsb=1 gather_data_sampling=force reg_file_data_sampling=on indirect_target_selection=force vmscape=force slab_nomerge slab_debug=FZ init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off kfence.sample_interval=100 vdso32=0 cfi=kcfi ia32_emulation=0 efi_pstore.pstore_disable=1 erst_disable proc_mem.force_override=ptrace amd_iommu=force_isolation intel_iommu=on iommu=force iommu.passthrough=0 iommu.strict=1 efi=disable_early_pci_dma random.trust_cpu=off random.trust_bootloader=off extra_latent_entropy loglevel=0 quiet rd.emergency=halt rd.shell=0 console=ttyS0,115200n8 loglevel=3 systemd.debug_shell=ttyS0 systemd.mask=serial-getty@ttyS0.service boot-role=sysmaint systemd.unit=sysmaint-boot.target
 [INFO] [systemcheck] Mount Options Security Level[1]: OK. Security level 3 (most restrictive). Tor Browser does not start at this security level. To use Tor Browser, choose security level 2. See also: Tor Browser and noexec[2]
 
 Links:
@@ -196,56 +207,56 @@ FAILED-UNITS-END
 UNIT-DIAG-BEGIN leapctl@1002.service
 &#215; leapctl@1002.service - leapctl - Enable access to privleap for each user
      Loaded: loaded (/usr/lib/systemd/system/leapctl@.service; disabled; preset: enabled)
-     Active: failed (Result: exit-code) since Sat 2027-01-02 00:46:52 UTC; 57ms ago
- Invocation: f3cb6557724b48118275114098fb22d4
-    Process: 11721 ExecStart=/usr/bin/leapctl --create 1002 (code=exited, status=3)
-   Main PID: 11721 (code=exited, status=3)
+     Active: failed (Result: exit-code) since Sat 2027-01-02 00:47:07 UTC; 65ms ago
+ Invocation: 6f6e880c2fc24f7ca41d5dca9adfd213
+    Process: 11026 ExecStart=/usr/bin/leapctl --create 1002 (code=exited, status=3)
+   Main PID: 11026 (code=exited, status=3)
    Mem peak: 8.6M
-        CPU: 35ms
+        CPU: 37ms
 
-Jan 02 00:46:52 host systemd[1]: Starting leapctl@1002.service - leapctl - Enable access to privleap for each user...
-Jan 02 00:46:52 host leapctl[11721]: ERROR: Account &#x27;dmlogin1&#x27; is not permitted to have a comm socket!
-Jan 02 00:46:52 host systemd[1]: leapctl@1002.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
-Jan 02 00:46:52 host systemd[1]: leapctl@1002.service: Failed with result &#x27;exit-code&#x27;.
-Jan 02 00:46:52 host systemd[1]: Failed to start leapctl@1002.service - leapctl - Enable access to privleap for each user.
-Jan 02 00:46:51 host systemd[1]: Starting leapctl@1002.service - leapctl - Enable access to privleap for each user...
-Jan 02 00:46:51 host leapctl[10620]: ERROR: Account &#x27;dmlogin1&#x27; is not permitted to have a comm socket!
-Jan 02 00:46:51 host systemd[1]: leapctl@1002.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
-Jan 02 00:46:51 host systemd[1]: leapctl@1002.service: Failed with result &#x27;exit-code&#x27;.
-Jan 02 00:46:51 host systemd[1]: Failed to start leapctl@1002.service - leapctl - Enable access to privleap for each user.
-Jan 02 00:46:52 host systemd[1]: Starting leapctl@1002.service - leapctl - Enable access to privleap for each user...
-Jan 02 00:46:52 host leapctl[11721]: ERROR: Account &#x27;dmlogin1&#x27; is not permitted to have a comm socket!
-Jan 02 00:46:52 host systemd[1]: leapctl@1002.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
-Jan 02 00:46:52 host systemd[1]: leapctl@1002.service: Failed with result &#x27;exit-code&#x27;.
-Jan 02 00:46:52 host systemd[1]: Failed to start leapctl@1002.service - leapctl - Enable access to privleap for each user.
+Jan 02 00:47:07 host systemd[1]: Starting leapctl@1002.service - leapctl - Enable access to privleap for each user...
+Jan 02 00:47:07 host leapctl[11026]: ERROR: Account &#x27;dmlogin1&#x27; is not permitted to have a comm socket!
+Jan 02 00:47:07 host systemd[1]: leapctl@1002.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
+Jan 02 00:47:07 host systemd[1]: leapctl@1002.service: Failed with result &#x27;exit-code&#x27;.
+Jan 02 00:47:07 host systemd[1]: Failed to start leapctl@1002.service - leapctl - Enable access to privleap for each user.
+Jan 02 00:47:06 host systemd[1]: Starting leapctl@1002.service - leapctl - Enable access to privleap for each user...
+Jan 02 00:47:06 host leapctl[9983]: ERROR: Account &#x27;dmlogin1&#x27; is not permitted to have a comm socket!
+Jan 02 00:47:06 host systemd[1]: leapctl@1002.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
+Jan 02 00:47:06 host systemd[1]: leapctl@1002.service: Failed with result &#x27;exit-code&#x27;.
+Jan 02 00:47:06 host systemd[1]: Failed to start leapctl@1002.service - leapctl - Enable access to privleap for each user.
+Jan 02 00:47:07 host systemd[1]: Starting leapctl@1002.service - leapctl - Enable access to privleap for each user...
+Jan 02 00:47:07 host leapctl[11026]: ERROR: Account &#x27;dmlogin1&#x27; is not permitted to have a comm socket!
+Jan 02 00:47:07 host systemd[1]: leapctl@1002.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
+Jan 02 00:47:07 host systemd[1]: leapctl@1002.service: Failed with result &#x27;exit-code&#x27;.
+Jan 02 00:47:07 host systemd[1]: Failed to start leapctl@1002.service - leapctl - Enable access to privleap for each user.
 UNIT-DIAG-END leapctl@1002.service
 UNIT-DIAG-BEGIN leapctl@1003.service
 &#215; leapctl@1003.service - leapctl - Enable access to privleap for each user
      Loaded: loaded (/usr/lib/systemd/system/leapctl@.service; disabled; preset: enabled)
-     Active: failed (Result: exit-code) since Sat 2027-01-02 00:46:52 UTC; 582ms ago
- Invocation: b2357ace038442d38e92b9f8565a24f0
-    Process: 11044 ExecStart=/usr/bin/leapctl --create 1003 (code=exited, status=3)
-   Main PID: 11044 (code=exited, status=3)
-   Mem peak: 8.5M
+     Active: failed (Result: exit-code) since Sat 2027-01-02 00:47:06 UTC; 558ms ago
+ Invocation: afaefa874a674ae4b6f3333a0c3cbbc4
+    Process: 10408 ExecStart=/usr/bin/leapctl --create 1003 (code=exited, status=3)
+   Main PID: 10408 (code=exited, status=3)
+   Mem peak: 8.6M
         CPU: 35ms
 
-Jan 02 00:46:52 host systemd[1]: Starting leapctl@1003.service - leapctl - Enable access to privleap for each user...
-Jan 02 00:46:52 host leapctl[11044]: ERROR: Account &#x27;dmlogin2&#x27; is not permitted to have a comm socket!
-Jan 02 00:46:52 host systemd[1]: leapctl@1003.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
-Jan 02 00:46:52 host systemd[1]: leapctl@1003.service: Failed with result &#x27;exit-code&#x27;.
-Jan 02 00:46:52 host systemd[1]: Failed to start leapctl@1003.service - leapctl - Enable access to privleap for each user.
-Jan 02 00:46:52 host systemd[1]: Starting leapctl@1003.service - leapctl - Enable access to privleap for each user...
-Jan 02 00:46:52 host leapctl[11044]: ERROR: Account &#x27;dmlogin2&#x27; is not permitted to have a comm socket!
-Jan 02 00:46:52 host systemd[1]: leapctl@1003.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
-Jan 02 00:46:52 host systemd[1]: leapctl@1003.service: Failed with result &#x27;exit-code&#x27;.
-Jan 02 00:46:52 host systemd[1]: Failed to start leapctl@1003.service - leapctl - Enable access to privleap for each user.
+Jan 02 00:47:06 host systemd[1]: Starting leapctl@1003.service - leapctl - Enable access to privleap for each user...
+Jan 02 00:47:06 host leapctl[10408]: ERROR: Account &#x27;dmlogin2&#x27; is not permitted to have a comm socket!
+Jan 02 00:47:06 host systemd[1]: leapctl@1003.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
+Jan 02 00:47:06 host systemd[1]: leapctl@1003.service: Failed with result &#x27;exit-code&#x27;.
+Jan 02 00:47:06 host systemd[1]: Failed to start leapctl@1003.service - leapctl - Enable access to privleap for each user.
+Jan 02 00:47:06 host systemd[1]: Starting leapctl@1003.service - leapctl - Enable access to privleap for each user...
+Jan 02 00:47:06 host leapctl[10408]: ERROR: Account &#x27;dmlogin2&#x27; is not permitted to have a comm socket!
+Jan 02 00:47:06 host systemd[1]: leapctl@1003.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
+Jan 02 00:47:06 host systemd[1]: leapctl@1003.service: Failed with result &#x27;exit-code&#x27;.
+Jan 02 00:47:06 host systemd[1]: Failed to start leapctl@1003.service - leapctl - Enable access to privleap for each user.
 UNIT-DIAG-END leapctl@1003.service
 
 == guest output of command 7, exit status 1 ==
 (no output)
-</pre><pre class="steplog" tabindex="0">systemcheck reported the kernel warning below. Known VirtualBox bug in the vboxguest driver: https://github.com/VirtualBox/virtualbox/issues/940
+</pre><pre class="steplog" tabindex="0">systemcheck failed because of the kernel warning below. The same warning is reported as a bug of the VirtualBox guest driver, which can also hang a boot. That report is open and not confirmed by VirtualBox: https://github.com/VirtualBox/virtualbox/issues/940
 
-Jan 02 00:45:58 localhost kernel: WARNING: CPU: 0 PID: 437 at kernel/rcu/tree_plugin.h:826 rcu_sched_clock_irq+0x7cb/0xb60
+Jan 02 00:47:04 localhost kernel: WARNING: CPU: 5 PID: 449 at kernel/rcu/tree_plugin.h:826 rcu_sched_clock_irq+0x7cb/0xb60
 </pre></div></div></div></section>
 </main>
 <footer>

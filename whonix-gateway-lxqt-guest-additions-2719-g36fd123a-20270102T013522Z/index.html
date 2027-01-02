@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="ai-disclosure" content="ai-assisted">
 <meta name="robots" content="noindex">
-<title>Run whonix-gateway-lxqt-guest-additions-2719-g36fd123a-20270102T005143Z</title>
-<meta name="description" content="Test run whonix-gateway-lxqt-guest-additions-2719-g36fd123a-20270102T005143Z">
+<title>Run whonix-gateway-lxqt-guest-additions-2719-g36fd123a-20270102T013522Z</title>
+<meta name="description" content="Test run whonix-gateway-lxqt-guest-additions-2719-g36fd123a-20270102T013522Z">
 <link rel="stylesheet" href="/style.css">
 <header class="nav">
   <div class="wrap">
@@ -24,7 +24,13 @@
   </div>
 </header>
 <main>
-<section class="hero"><div class="wrap"><p class="kicker">whonix-gateway-lxqt-guest-additions</p><h1 class="runid">whonix-gateway-lxqt-guest-additions-2719-g36fd123a-20270102T005143Z</h1><p class="line">whonix-gateway-lxqt-guest-additions 2719-g36fd123a &middot; builder dm-smbios-reader-boot-run &middot; provenance built &middot; target virtualbox &middot; <span class="chip st-pass">pass</span> &middot; 47m ago</p><p class="line">sha256 <code class="runid">5a86c9afbec6adc8bafabd34061e14973cbd4fad041c71f9aacdcb2a9d3a2a87</code></p><p class="sub"><a href="../">back to all results</a></p></div></section><section class="cat"><div class="wrap"><h2 class="catname">Run detail</h2><div class="issue"><h3>Firmware lane <span class="chip st-pass">pass</span></h3><p>declared <code>bios</code> &middot; detected <code>bios</code> &middot; verified against the declared lane</p><pre class="steplog" tabindex="0">/sys/firmware/efi absent in the guest</pre></div><div class="fg"><div class="issue"><h3>guest-additions <span class="chip st-pass">pass</span></h3><p>exit 0</p><pre class="steplog" tabindex="0">== checks ==
+<section class="hero"><div class="wrap"><p class="kicker">whonix-gateway-lxqt-guest-additions</p><h1 class="runid">whonix-gateway-lxqt-guest-additions-2719-g36fd123a-20270102T013522Z</h1><p class="line">whonix-gateway-lxqt-guest-additions 2719-g36fd123a &middot; builder dm-smbios-reader-boot-run &middot; provenance built &middot; target virtualbox &middot; <span class="chip st-pass">pass</span> &middot; finished 2027-01-02T00:44:32Z</p><p class="line">sha256 <code class="runid">5a86c9afbec6adc8bafabd34061e14973cbd4fad041c71f9aacdcb2a9d3a2a87</code></p><p class="sub"><a href="../">back to all results</a></p></div></section><section class="cat"><div class="wrap"><h2 class="catname">Run detail</h2><div class="issue"><h3>Firmware lane <span class="chip st-pass">pass</span></h3><p>declared <code>bios</code> &middot; detected <code>bios</code> &middot; verified against the declared lane</p><pre class="steplog" tabindex="0">/sys/firmware/efi absent in the guest</pre></div><div class="fg"><div class="issue"><h3>guest-additions <span class="chip st-pass">pass</span></h3><p>exit 0</p><pre class="steplog" tabindex="0">== how to read this ==
+- One boot of an image built for a test, on VirtualBox without network, driven over the serial console. So there is no screenshot.
+- sha256 is that of the .ova file.
+- Not tested for this image: checks 0, 3, 4, 6 and 7 in the list below.
+- Tested: the Guest Additions modules and service. systemcheck was not run.
+
+== checks ==
 dm-smbios-reader-image-test: check 1 (user session boots) PASS (rc=0)
 dm-smbios-reader-image-test: OK   (rc=0) if [ -d /sys/firmware/efi ]; then echo WRONG-FIRMWARE:expected-bios-but-efi-present; exit 1; fi
 dm-smbios-reader-image-test: OK   (rc=0) lsmod | grep -i vbox
